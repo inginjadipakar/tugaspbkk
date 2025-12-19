@@ -28,6 +28,14 @@
                     @enderror
                 </div>
                 <div class="mb-3">
+                    <label class="form-label">Kelas</label>
+                    <select name="kelas_id" class="form-control">
+                        @foreach($kelas as $kls)
+                            <option value="{{ $kls->id }}">{{ $kls->nama_kelas }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="mb-3">
                     <label class="form-label">Jurusan</label>
                     <input type="text" name="jurusan" class="form-control" placeholder="Jurusan" value="{{ old('jurusan') }}">
                     @error('jurusan')
@@ -40,6 +48,14 @@
                     @error('tahun_angkatan')
                         <div class="text-danger">{{ $message }}</div>
                     @enderror
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Alamat</label>
+                    <input type="text" name="alamat" class="form-control" placeholder="Alamat">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">No HP</label>
+                    <input type="text" name="no_hp" class="form-control" placeholder="No HP">
                 </div>
                 <button type="submit" class="btn btn-primary">Simpan</button>
             </form>

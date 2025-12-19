@@ -11,5 +11,22 @@ class Mahasiswa extends Model
         'nama',
         'jurusan',
         'tahun_angkatan',
+        'kelas_id',
     ];
+
+    public function kelas()
+    {
+        return $this->belongsTo(Kelas::class);
+    }
+
+    public function mahasiswaDetail()
+    {
+        return $this->hasOne(MahasiswaDetail::class);
+    }
+
+    public function mataKuliahs()
+    {
+        return $this->belongsToMany(MataKuliah::class, 'mahasiswa_matakuliah', 'mahasiswa_id', 'matakuliah_id')
+                    ->withPivot('nilai');
+    }
 }

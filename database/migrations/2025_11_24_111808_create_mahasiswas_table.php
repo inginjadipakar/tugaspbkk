@@ -17,6 +17,8 @@ return new class extends Migration
             $table->string('nama', 100);
             $table->string('jurusan', 50);
             $table->string('tahun_angkatan', 4);
+            $table->unsignedBigInteger('kelas_id')->nullable(); // Foreign key to Kelas
+            $table->foreign('kelas_id')->references('id')->on('kelas')->onDelete('cascade');
             $table->timestamps();
         });
     }
